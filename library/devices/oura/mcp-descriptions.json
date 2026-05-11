@@ -1,0 +1,5 @@
+{
+  "descriptions": {
+    "webhook_delete": "Delete an Oura webhook subscription by its id. Required: id (path) — the subscription identifier returned when the webhook was created. Destructive: removes the subscription permanently; the Oura backend will stop POSTing event notifications to the registered callback URL. Returns 204 on success, 404 if the id is unknown. Use webhook_list first to discover ids."
+  }
+}

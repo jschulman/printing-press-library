@@ -1,0 +1,410 @@
+{
+  "api_name": "oura",
+  "novelty_score": 0,
+  "alternatives": [
+    {
+      "name": "hedgertronic/oura-ring",
+      "url": "https://github.com/hedgertronic/oura-ring",
+      "language": "Python",
+      "install_method": "",
+      "stars": 83,
+      "last_updated": "",
+      "command_count": 15,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "daveremy/oura-mcp",
+      "url": "https://github.com/daveremy/oura-mcp",
+      "language": "TypeScript",
+      "install_method": "",
+      "stars": 4,
+      "last_updated": "",
+      "command_count": 10,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "turing-complet/python-ouraring",
+      "url": "https://github.com/turing-complet/python-ouraring",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 15,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "lertsoft/oura-ring-cli",
+      "url": "https://github.com/lertsoft/oura-ring-cli",
+      "language": "TypeScript",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 6,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "arzzen/oura",
+      "url": "https://github.com/arzzen/oura",
+      "language": "Bash",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 5,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "visionik/ouracli",
+      "url": "https://github.com/visionik/ouracli",
+      "language": "Go",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 5,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "louispires/Oura-Home-Assistant-Integration",
+      "url": "https://github.com/louispires/Oura-Home-Assistant-Integration",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 0,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "ExtremeEmpress/ouradb",
+      "url": "https://github.com/ExtremeEmpress/ouradb",
+      "language": "Python",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 0,
+      "has_json_output": false,
+      "has_auth_support": false
+    }
+  ],
+  "gaps": [],
+  "patterns": [],
+  "recommendation": "proceed",
+  "researched_at": "2026-05-10T20:54:00Z",
+  "novel_features": [
+    {
+      "name": "Window compare",
+      "command": "compare",
+      "description": "Compare any daily metric over a recent window against a longer baseline, with delta, percent change, z-score, and an --anomalies flag to surface \u003e2σ days.",
+      "rationale": "Requires local SQLite rolling-window aggregation. The Oura app only generalizes this pattern for one metric (HRV Balance); no wrapper offers it across all daily metrics.",
+      "example": "oura compare readiness --window 14d --baseline 90d --json",
+      "why_it_matters": "Use when an agent or user asks how a recent stretch differs from baseline on any biometric. Pure local SQL — no API call, runs instantly after sync.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Correlation matrix",
+      "command": "correlate",
+      "description": "Pearson or Spearman correlation across joined daily metrics, returned as a matrix or top-K strongest pairs with r, n, and p.",
+      "rationale": "N×N correlation across daily_sleep, daily_readiness, daily_activity, etc. is not an API endpoint. Oura on the Web only computes one pair at a time.",
+      "example": "oura correlate --metrics readiness,hrv,sleep_score --top-k 5 --json",
+      "why_it_matters": "Surface hidden relationships between sleep, HRV, activity, stress, and resilience. Agent-readable matrix; no extra Python notebook needed.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Tag-conditioned cohort",
+      "command": "where-tag",
+      "description": "Split days into cohorts by an enhanced_tag (e.g. \"alcohol\", \"travel\") and report per-cohort metric stats plus Welch's t-test.",
+      "rationale": "Joins enhanced_tag to daily_* on day. The Oura app cannot filter trends by tag. Tag system is unique to Oura.",
+      "example": "oura where-tag alcohol --metric readiness --baseline 30d --json",
+      "why_it_matters": "Answer \"do my drinking nights actually hurt my readiness?\" — the question power users and coaches actually care about.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Doctor/coach report",
+      "command": "report",
+      "description": "Custom-window export of daily summaries plus workouts, sessions, and tags, rendered to CSV or markdown ready to share with a clinician or coach.",
+      "rationale": "Multi-resource assembly with arbitrary window. Oura's built-in Shareable Reports lock the timeframe and exclude tag/workout joins.",
+      "example": "oura report --start 2026-04-01 --end 2026-05-09 --format md --tags",
+      "why_it_matters": "Sleep-coach handoff in one command. Faster than scrolling the app and screenshotting; reproducible across weekly reviews.",
+      "group": "Workflow primitives"
+    },
+    {
+      "name": "Threshold alert",
+      "command": "alert",
+      "description": "Parse expressions like 'readiness\u003c70 for 3d' or 'temp_deviation\u003e0.5' against the local store; exit non-zero plus emit a JSON event when a breach is detected.",
+      "rationale": "Trend-window logic over local data with scriptable exit codes — no existing tool covers this without a dashboard.",
+      "example": "oura alert \"readiness\u003c70 for 3d\" --json",
+      "why_it_matters": "Cron-able health-trend monitoring without Grafana, InfluxDB, or HomeAssistant. Built for agent + shell workflows.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Best/worst nights",
+      "command": "top",
+      "description": "Top or bottom N nights ranked by sleep score with contributor breakdown (latency, efficiency, REM, deep, HRV).",
+      "rationale": "ORDER BY on daily_sleep joined to sleep for stage breakdown; per-row contributor expansion that no wrapper offers.",
+      "example": "oura top sleep --bottom 5 --since 90d --explain --json",
+      "why_it_matters": "Find the worst nights of the quarter and why. Faster than scrolling the app's calendar view.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Sub-daily HRV deep-dive",
+      "command": "hrv-night",
+      "description": "Pull interbeat-interval samples for one night and compute rolling RMSSD per 1m/5m/1h window. Outputs JSON or CSV.",
+      "rationale": "API exposes the IBI series but the Oura app barely surfaces it. Rolling RMSSD is a deterministic math primitive.",
+      "example": "oura hrv-night 2026-05-09 --window 5m --csv",
+      "why_it_matters": "HRV deep-dives for any night without exporting and reloading in Python. Reproducible for sleep research.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Agent briefing",
+      "command": "brief",
+      "description": "One-screen JSON or text summary of the last N days vs the rolling 90-day baseline across readiness, sleep, activity, and recent tags.",
+      "rationale": "Multi-resource aggregation stitched for agent context. No existing wrapper bundles for agent consumption.",
+      "example": "oura brief --days 7 --json",
+      "why_it_matters": "Drop into a morning-briefing agent. One call gets the model up to speed on recent biometrics.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Tag affinity",
+      "command": "tag-affinity",
+      "description": "Rank every tag in the local enhanced_tag history by its effect size on a chosen metric (mean delta vs untagged baseline).",
+      "rationale": "Categorical-vs-continuous correlation across all tags is not an endpoint. Tag system is unique to Oura.",
+      "example": "oura tag-affinity --metric sleep_score --top 10 --json",
+      "why_it_matters": "Discover which lifestyle tags most affect sleep/readiness without naming them upfront. Surfaces patterns the user hasn't noticed.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Rolling stats",
+      "command": "roll",
+      "description": "Per-day rolling mean, median, and standard deviation over a chosen window for any daily metric.",
+      "rationale": "SQL window function over daily_*. Building block other transcendence features depend on; no wrapper exposes it.",
+      "example": "oura roll readiness --window 7d --json",
+      "why_it_matters": "Drop-in replacement for the Pandas snippet every QS user keeps rewriting.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Calendar/CSV join",
+      "command": "joincal",
+      "description": "Join an external day-keyed CSV (travel days, meds, external workouts) to local Oura tables, returning joined rows plus per-cohort stats.",
+      "rationale": "Cross-source join with user-provided data. No existing tool reads external CSVs into the analysis.",
+      "example": "oura joincal travel.csv --on day --metric readiness --json",
+      "why_it_matters": "Test hypotheses against your own context — travel, medication, external workouts — without leaving the shell.",
+      "group": "Workflow primitives"
+    },
+    {
+      "name": "Explain night",
+      "command": "explain",
+      "description": "Single-screen narrative for one date: joins daily_sleep, sleep, daily_readiness, enhanced_tag, workout, and body-temp delta.",
+      "rationale": "Cross-resource join packaged for human or agent reading. Competitor wrappers fetch one endpoint at a time.",
+      "example": "oura explain 2026-05-09 --json",
+      "why_it_matters": "Quick context for \"what happened that night?\" without bouncing between four screens in the app.",
+      "group": "Workflow primitives"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Window compare",
+      "command": "compare",
+      "description": "Compare any daily metric over a recent window against a longer baseline, with delta, percent change, z-score, and an --anomalies flag to surface \u003e2σ days.",
+      "rationale": "Requires local SQLite rolling-window aggregation. The Oura app only generalizes this pattern for one metric (HRV Balance); no wrapper offers it across all daily metrics.",
+      "example": "oura compare readiness --window 14d --baseline 90d --json",
+      "why_it_matters": "Use when an agent or user asks how a recent stretch differs from baseline on any biometric. Pure local SQL — no API call, runs instantly after sync.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Correlation matrix",
+      "command": "correlate",
+      "description": "Pearson or Spearman correlation across joined daily metrics, returned as a matrix or top-K strongest pairs with r, n, and p.",
+      "rationale": "N×N correlation across daily_sleep, daily_readiness, daily_activity, etc. is not an API endpoint. Oura on the Web only computes one pair at a time.",
+      "example": "oura correlate --metrics readiness,hrv,sleep_score --top-k 5 --json",
+      "why_it_matters": "Surface hidden relationships between sleep, HRV, activity, stress, and resilience. Agent-readable matrix; no extra Python notebook needed.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Tag-conditioned cohort",
+      "command": "where-tag",
+      "description": "Split days into cohorts by an enhanced_tag (e.g. \"alcohol\", \"travel\") and report per-cohort metric stats plus Welch's t-test.",
+      "rationale": "Joins enhanced_tag to daily_* on day. The Oura app cannot filter trends by tag. Tag system is unique to Oura.",
+      "example": "oura where-tag alcohol --metric readiness --baseline 30d --json",
+      "why_it_matters": "Answer \"do my drinking nights actually hurt my readiness?\" — the question power users and coaches actually care about.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Doctor/coach report",
+      "command": "report",
+      "description": "Custom-window export of daily summaries plus workouts, sessions, and tags, rendered to CSV or markdown ready to share with a clinician or coach.",
+      "rationale": "Multi-resource assembly with arbitrary window. Oura's built-in Shareable Reports lock the timeframe and exclude tag/workout joins.",
+      "example": "oura report --start 2026-04-01 --end 2026-05-09 --format md --tags",
+      "why_it_matters": "Sleep-coach handoff in one command. Faster than scrolling the app and screenshotting; reproducible across weekly reviews.",
+      "group": "Workflow primitives"
+    },
+    {
+      "name": "Threshold alert",
+      "command": "alert",
+      "description": "Parse expressions like 'readiness\u003c70 for 3d' or 'temp_deviation\u003e0.5' against the local store; exit non-zero plus emit a JSON event when a breach is detected.",
+      "rationale": "Trend-window logic over local data with scriptable exit codes — no existing tool covers this without a dashboard.",
+      "example": "oura alert \"readiness\u003c70 for 3d\" --json",
+      "why_it_matters": "Cron-able health-trend monitoring without Grafana, InfluxDB, or HomeAssistant. Built for agent + shell workflows.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Best/worst nights",
+      "command": "top",
+      "description": "Top or bottom N nights ranked by sleep score with contributor breakdown (latency, efficiency, REM, deep, HRV).",
+      "rationale": "ORDER BY on daily_sleep joined to sleep for stage breakdown; per-row contributor expansion that no wrapper offers.",
+      "example": "oura top sleep --bottom 5 --since 90d --explain --json",
+      "why_it_matters": "Find the worst nights of the quarter and why. Faster than scrolling the app's calendar view.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Sub-daily HRV deep-dive",
+      "command": "hrv-night",
+      "description": "Pull interbeat-interval samples for one night and compute rolling RMSSD per 1m/5m/1h window. Outputs JSON or CSV.",
+      "rationale": "API exposes the IBI series but the Oura app barely surfaces it. Rolling RMSSD is a deterministic math primitive.",
+      "example": "oura hrv-night 2026-05-09 --window 5m --csv",
+      "why_it_matters": "HRV deep-dives for any night without exporting and reloading in Python. Reproducible for sleep research.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Agent briefing",
+      "command": "brief",
+      "description": "One-screen JSON or text summary of the last N days vs the rolling 90-day baseline across readiness, sleep, activity, and recent tags.",
+      "rationale": "Multi-resource aggregation stitched for agent context. No existing wrapper bundles for agent consumption.",
+      "example": "oura brief --days 7 --json",
+      "why_it_matters": "Drop into a morning-briefing agent. One call gets the model up to speed on recent biometrics.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Tag affinity",
+      "command": "tag-affinity",
+      "description": "Rank every tag in the local enhanced_tag history by its effect size on a chosen metric (mean delta vs untagged baseline).",
+      "rationale": "Categorical-vs-continuous correlation across all tags is not an endpoint. Tag system is unique to Oura.",
+      "example": "oura tag-affinity --metric sleep_score --top 10 --json",
+      "why_it_matters": "Discover which lifestyle tags most affect sleep/readiness without naming them upfront. Surfaces patterns the user hasn't noticed.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Rolling stats",
+      "command": "roll",
+      "description": "Per-day rolling mean, median, and standard deviation over a chosen window for any daily metric.",
+      "rationale": "SQL window function over daily_*. Building block other transcendence features depend on; no wrapper exposes it.",
+      "example": "oura roll readiness --window 7d --json",
+      "why_it_matters": "Drop-in replacement for the Pandas snippet every QS user keeps rewriting.",
+      "group": "Local state that compounds"
+    },
+    {
+      "name": "Calendar/CSV join",
+      "command": "joincal",
+      "description": "Join an external day-keyed CSV (travel days, meds, external workouts) to local Oura tables, returning joined rows plus per-cohort stats.",
+      "rationale": "Cross-source join with user-provided data. No existing tool reads external CSVs into the analysis.",
+      "example": "oura joincal travel.csv --on day --metric readiness --json",
+      "why_it_matters": "Test hypotheses against your own context — travel, medication, external workouts — without leaving the shell.",
+      "group": "Workflow primitives"
+    },
+    {
+      "name": "Explain night",
+      "command": "explain",
+      "description": "Single-screen narrative for one date: joins daily_sleep, sleep, daily_readiness, enhanced_tag, workout, and body-temp delta.",
+      "rationale": "Cross-resource join packaged for human or agent reading. Competitor wrappers fetch one endpoint at a time.",
+      "example": "oura explain 2026-05-09 --json",
+      "why_it_matters": "Quick context for \"what happened that night?\" without bouncing between four screens in the app.",
+      "group": "Workflow primitives"
+    }
+  ],
+  "narrative": {
+    "display_name": "Oura",
+    "headline": "The only Oura CLI that treats your ring data as a queryable longitudinal dataset — full v2 coverage, local SQLite that compounds, and window-compare / correlate / tag-conditioned analytics the Oura app and every existing wrapper skip.",
+    "value_prop": "Sync every Oura v2 resource to a local SQLite store once, then run window comparisons (compare), correlation matrices (correlate), tag-conditioned cohorts (where-tag), threshold alerts (alert), and doctor-handoff reports (report) without another API call. Built for agent context, weekly reviews, and clinician handoffs — not another dashboard.",
+    "auth_narrative": "Authenticate with an Oura Personal Access Token. Issue one at https://cloud.ouraring.com/personal-access-tokens, then `export OURA_RING_PAT=\u003ctoken\u003e` (or set it in `~/.config/oura-pp-cli/config.toml`). The CLI sends `Authorization: Bearer $OURA_RING_PAT` on every call. Run `oura doctor` to verify.",
+    "quickstart": [
+      {
+        "command": "oura doctor",
+        "comment": "Confirm OURA_RING_PAT is set and the API is reachable before pulling data."
+      },
+      {
+        "command": "oura sync --full",
+        "comment": "Initial sync of every read-only resource into the local SQLite store. Subsequent syncs are incremental."
+      },
+      {
+        "command": "oura brief --days 7 --json",
+        "comment": "Agent-shaped 7-day-vs-90-day briefing — the fastest \"how am I doing\" answer."
+      },
+      {
+        "command": "oura compare readiness --window 14d --baseline 90d --anomalies --json",
+        "comment": "Window compare with anomaly detection — the HRV-Balance pattern generalized to any metric."
+      },
+      {
+        "command": "oura where-tag alcohol --metric readiness --baseline 30d --json",
+        "comment": "Tag-conditioned cohort — the question the Oura app cannot answer."
+      },
+      {
+        "command": "oura report --start 2026-04-01 --end 2026-05-09 --format md --tags",
+        "comment": "Custom-window markdown report ready for a sleep coach or clinician handoff."
+      }
+    ],
+    "troubleshoots": [
+      {
+        "symptom": "HTTP 401 Unauthorized on every call",
+        "fix": "Token is missing or expired. Reissue at https://cloud.ouraring.com/personal-access-tokens and re-export OURA_RING_PAT. Run `oura doctor` to confirm."
+      },
+      {
+        "symptom": "HTTP 429 Too Many Requests during sync",
+        "fix": "Oura rate-limits to 5,000 requests per 5 minutes. Wait 5 minutes or pass `--rate-limit 50` on sync to throttle. Incremental syncs after the first are usually well under the limit."
+      },
+      {
+        "symptom": "Empty result on `compare` or `correlate` despite having weeks of data",
+        "fix": "The local store may be stale. Run `oura sync` and confirm coverage with `oura sql \"SELECT day FROM daily_sleep ORDER BY day DESC LIMIT 5\"`."
+      },
+      {
+        "symptom": "Sub-daily commands (heartrate, ibi, hrv-night) return no data for a recent date",
+        "fix": "Sub-daily endpoints lag the daily summary by up to 24h. Try a date \u003e24h old or run `oura sync --resources heartrate,interbeat_interval --full`."
+      },
+      {
+        "symptom": "Webhook create rejected with 422",
+        "fix": "Webhook URL must be HTTPS and verifiable. Pass `--dry-run` first to preview the payload, then re-run without `--dry-run` once the URL is confirmed."
+      }
+    ],
+    "when_to_use": "Reach for the `oura` CLI when you need the ring's data as a queryable dataset rather than a UI to scroll. It is the right tool for weekly reviews, sleep-coach handoffs, agent morning-briefings, hypothesis testing against your own tags (\"do alcohol nights hurt readiness?\"), and threshold alerts you can cron. It is not a dashboard — for always-on charts, the HomeAssistant or Grafana integrations are a better fit. For one-off questions about a single endpoint, agents should still prefer the typed sub-commands (`oura daily-sleep`, `oura sleep`, etc.) which auto-paginate and accept `--select`/`--json`.",
+    "recipes": [
+      {
+        "title": "Worst sleep nights with explanation",
+        "command": "oura top sleep --bottom 5 --since 90d --explain --agent --select day,score,contributors.deep_sleep,contributors.efficiency,contributors.latency",
+        "explanation": "Pulls the five lowest-scoring nights in the last quarter and decomposes each into the contributor that dragged the score down. `--select` keeps the agent payload tight."
+      },
+      {
+        "title": "Readiness on alcohol days vs baseline",
+        "command": "oura where-tag alcohol --metric readiness --baseline 30d --json",
+        "explanation": "Splits the last 30 days into nights tagged 'alcohol' versus the rest and reports mean readiness for each cohort plus a Welch's t. Answers the cohort question Oura's UI can't."
+      },
+      {
+        "title": "Cron-able readiness alert",
+        "command": "oura alert --preset hrv-crash --json",
+        "explanation": "Non-zero exit (and a JSON event on stdout) when the HRV-crash preset trips. Pair with cron + a webhook in your shell for trend-based notifications without standing up a dashboard."
+      },
+      {
+        "title": "Sleep-coach markdown handoff",
+        "command": "oura report --start 2026-04-01 --end 2026-05-09 --format md --tags \u003e april-may.md",
+        "explanation": "Custom-window markdown ready to paste into a Notion doc or email. Includes daily summaries, workouts, and tag highlights for the window."
+      },
+      {
+        "title": "Top-K correlated metrics in one call (uses --select on nested data)",
+        "command": "oura correlate --metrics readiness,hrv,sleep_score,activity_score,stress --top-k 5 --agent --select pairs.metric_a,pairs.metric_b,pairs.r,pairs.n",
+        "explanation": "Returns the five strongest pair correlations across the last 180 days. The dotted-path `--select` narrows the agent's payload to just the fields needed to act on the result."
+      }
+    ],
+    "trigger_phrases": [
+      "use oura",
+      "run oura",
+      "show me my readiness",
+      "how is my sleep trending",
+      "compare my last 14 days",
+      "check my HRV",
+      "readiness on alcohol days",
+      "sleep coach report"
+    ]
+  }
+}

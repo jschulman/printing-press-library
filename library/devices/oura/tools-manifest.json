@@ -1,0 +1,1015 @@
+{
+  "api_name": "oura",
+  "base_url": "https://api.ouraring.com/v2/usercollection",
+  "description": "Oura Ring v2 API. Read-only biometric data for sleep, readiness, activity, stress, resilience, HRV, SpO2, and more. Authenticate with a Personal Access Token via the `Authorization: Bearer \u003ctoken\u003e` header. Token issuance: https://cloud.ouraring.com/personal-access-tokens. Rate limit: 5,000 requests per 5 minutes (HTTP 429). Pagination via `next_token`. Env var: `OURA_RING_PAT`.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "OURA_RING_PAT"
+    ],
+    "env_var_specs": [
+      {
+        "name": "OURA_RING_PAT",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "description": "Oura Personal Access Token (Bearer). Get one at https://cloud.ouraring.com/personal-access-tokens."
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "daily-activity_get",
+      "description": "Single Daily Activity Document. Required: document_id. Returns the PublicDailyActivity.",
+      "method": "GET",
+      "path": "/daily_activity/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-activity_list",
+      "description": "Multiple Daily Activity Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_activity",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "daily-cardiovascular-age_get",
+      "description": "Single Daily Cardiovascular Age Document. Required: document_id. Returns the PublicDailyCardiovascularAge.",
+      "method": "GET",
+      "path": "/daily_cardiovascular_age/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-cardiovascular-age_list",
+      "description": "Multiple Daily Cardiovascular Age Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_cardiovascular_age",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "daily-readiness_get",
+      "description": "Single Daily Readiness Document. Required: document_id. Returns the PublicDailyReadiness.",
+      "method": "GET",
+      "path": "/daily_readiness/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-readiness_list",
+      "description": "Multiple Daily Readiness Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_readiness",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "daily-resilience_get",
+      "description": "Single Daily Resilience Document. Required: document_id. Returns the DailyResilienceModel.",
+      "method": "GET",
+      "path": "/daily_resilience/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-resilience_list",
+      "description": "Multiple Daily Resilience Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_resilience",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "N/A. This route does not support field selection yet, all fields will be returned."
+        }
+      ]
+    },
+    {
+      "name": "daily-sleep_get",
+      "description": "Single Daily Sleep Document. Required: document_id. Returns the PublicDailySleep.",
+      "method": "GET",
+      "path": "/daily_sleep/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-sleep_list",
+      "description": "Multiple Daily Sleep Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_sleep",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "daily-spo2_get",
+      "description": "Single Daily Spo2 Document. Required: document_id. Returns the PublicDailySpO2.",
+      "method": "GET",
+      "path": "/daily_spo2/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-spo2_list",
+      "description": "Multiple Daily Spo2 Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_spo2",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "daily-stress_get",
+      "description": "Single Daily Stress Document. Required: document_id. Returns the PublicDailyStress.",
+      "method": "GET",
+      "path": "/daily_stress/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "daily-stress_list",
+      "description": "Multiple Daily Stress Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/daily_stress",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "enhanced-tag_get",
+      "description": "Single Enhanced Tag Document. Required: document_id. Returns the EnhancedTagModel.",
+      "method": "GET",
+      "path": "/enhanced_tag/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "enhanced-tag_list",
+      "description": "Multiple Enhanced Tag Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/enhanced_tag",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "N/A. This route does not support field selection yet, all fields will be returned."
+        }
+      ]
+    },
+    {
+      "name": "heartrate_list",
+      "description": "Multiple Heartrate Documents. Optional: start_datetime, end_datetime, next_token (plus 2 more).",
+      "method": "GET",
+      "path": "/heartrate",
+      "params": [
+        {
+          "name": "start_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "Start datetime"
+        },
+        {
+          "name": "end_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "End datetime"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "location": "query",
+          "description": "Latest"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "interbeat-interval_list",
+      "description": "Multiple Interbeat Interval Documents. Optional: start_datetime, end_datetime, next_token (plus 2 more).",
+      "method": "GET",
+      "path": "/interbeat_interval",
+      "params": [
+        {
+          "name": "start_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "Start datetime"
+        },
+        {
+          "name": "end_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "End datetime"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "location": "query",
+          "description": "Latest"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "personal-info_get",
+      "description": "Single Personal Info Document. Returns the PersonalInfoResponse.",
+      "method": "GET",
+      "path": "/personal_info",
+      "params": []
+    },
+    {
+      "name": "rest-mode-period_get",
+      "description": "Single Rest Mode Period Document. Required: document_id. Returns the PublicRestModePeriod.",
+      "method": "GET",
+      "path": "/rest_mode_period/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rest-mode-period_list",
+      "description": "Multiple Rest Mode Period Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/rest_mode_period",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "ring-battery-level_list",
+      "description": "Multiple Ring Battery Level Documents. Optional: start_datetime, end_datetime, next_token (plus 2 more).",
+      "method": "GET",
+      "path": "/ring_battery_level",
+      "params": [
+        {
+          "name": "start_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "Start datetime"
+        },
+        {
+          "name": "end_datetime",
+          "type": "string",
+          "location": "query",
+          "description": "End datetime"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "location": "query",
+          "description": "Latest"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "ring-configuration_get",
+      "description": "Single Ring Configuration Document. Required: document_id. Returns the PublicRingConfiguration.",
+      "method": "GET",
+      "path": "/ring_configuration/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "ring-configuration_list",
+      "description": "Multiple Ring Configuration Documents. Optional: fields, next_token.",
+      "method": "GET",
+      "path": "/ring_configuration",
+      "params": [
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        }
+      ]
+    },
+    {
+      "name": "session_get",
+      "description": "Single Session Document. Required: document_id. Returns the PublicSession.",
+      "method": "GET",
+      "path": "/session/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "session_list",
+      "description": "Multiple Session Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/session",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "sleep_get",
+      "description": "Single Sleep Document. Required: document_id. Returns the PublicModifiedSleepModel.",
+      "method": "GET",
+      "path": "/sleep/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "sleep_list",
+      "description": "Multiple Sleep Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/sleep",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "sleep-time_get",
+      "description": "Single Sleep Time Document. Required: document_id. Returns the PublicSleepTime.",
+      "method": "GET",
+      "path": "/sleep_time/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "sleep-time_list",
+      "description": "Multiple Sleep Time Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/sleep_time",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "tag_get",
+      "description": "Single Tag Document. Required: document_id. Returns the TagModel.",
+      "method": "GET",
+      "path": "/tag/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "tag_list",
+      "description": "Multiple Tag Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/tag",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "N/A. This route does not support field selection yet, all fields will be returned."
+        }
+      ]
+    },
+    {
+      "name": "v-o2-max_get",
+      "description": "Single Vo2 Max Document. Required: document_id. Returns the PublicVo2Max.",
+      "method": "GET",
+      "path": "/vO2_max/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "v-o2-max_list",
+      "description": "Multiple Vo2 Max Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/vO2_max",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    },
+    {
+      "name": "webhook_create",
+      "description": "Create Webhook Subscription. Required: callback_url, data_type, event_type, verification_token. Returns the new WebhookSubscriptionModel.",
+      "method": "POST",
+      "path": "/webhook/subscription",
+      "params": [
+        {
+          "name": "callback_url",
+          "type": "string",
+          "location": "body",
+          "description": "Callback url",
+          "required": true
+        },
+        {
+          "name": "data_type",
+          "type": "string",
+          "location": "body",
+          "description": "Data type",
+          "required": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "location": "body",
+          "description": "Event type",
+          "required": true
+        },
+        {
+          "name": "verification_token",
+          "type": "string",
+          "location": "body",
+          "description": "Verification token",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "webhook_delete",
+      "description": "Delete Webhook Subscription. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/webhook/subscription/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "webhook_get",
+      "description": "Get Webhook Subscription. Required: id. Returns the WebhookSubscriptionModel.",
+      "method": "GET",
+      "path": "/webhook/subscription/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "webhook_list",
+      "description": "List Webhook Subscriptions. Returns array of WebhookSubscriptionModel.",
+      "method": "GET",
+      "path": "/webhook/subscription",
+      "params": []
+    },
+    {
+      "name": "webhook_renew",
+      "description": "Renew Webhook Subscription. Required: id. Returns the updated WebhookSubscriptionModel.",
+      "method": "PUT",
+      "path": "/webhook/subscription/renew/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "webhook_update",
+      "description": "Update Webhook Subscription. Required: id, verification_token. Optional: callback_url, data_type, event_type. Returns the updated WebhookSubscriptionModel.",
+      "method": "PUT",
+      "path": "/webhook/subscription/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id",
+          "required": true
+        },
+        {
+          "name": "callback_url",
+          "type": "string",
+          "location": "body",
+          "description": "Callback url"
+        },
+        {
+          "name": "data_type",
+          "type": "string",
+          "location": "body",
+          "description": "Data type"
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "location": "body",
+          "description": "Event type"
+        },
+        {
+          "name": "verification_token",
+          "type": "string",
+          "location": "body",
+          "description": "Verification token",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "workout_get",
+      "description": "Single Workout Document. Required: document_id. Returns the PublicWorkout.",
+      "method": "GET",
+      "path": "/workout/{document_id}",
+      "params": [
+        {
+          "name": "document_id",
+          "type": "string",
+          "location": "path",
+          "description": "Document id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "workout_list",
+      "description": "Multiple Workout Documents. Optional: start_date, end_date, next_token (plus 1 more).",
+      "method": "GET",
+      "path": "/workout",
+      "params": [
+        {
+          "name": "start_date",
+          "type": "string",
+          "location": "query",
+          "description": "Start date"
+        },
+        {
+          "name": "end_date",
+          "type": "string",
+          "location": "query",
+          "description": "End date"
+        },
+        {
+          "name": "next_token",
+          "type": "string",
+          "location": "query",
+          "description": "Next token"
+        },
+        {
+          "name": "fields",
+          "type": "string",
+          "location": "query",
+          "description": "Comma-separated list of fields to include in the response, in addition to the always..."
+        }
+      ]
+    }
+  ]
+}

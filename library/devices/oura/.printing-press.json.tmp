@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-10T22:38:13.817772824Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "oura",
+  "display_name": "Oura",
+  "cli_name": "oura-pp-cli",
+  "owner": "user",
+  "spec_path": "/home/jay/printing-press/.runstate/jay-7adde135/runs/20260510-154430/research/oura-openapi.final.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:94a78cd52ac83f64e807bfdfc4af0ab320db1b3f92776b83147eb22c90a9e45f",
+  "run_id": "20260510-154430",
+  "mcp_binary": "oura-pp-mcp",
+  "mcp_tool_count": 42,
+  "mcp_ready": "full",
+  "api_version": "2.0",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "OURA_RING_PAT"
+  ],
+  "auth_env_var_specs": [
+    {
+      "name": "OURA_RING_PAT",
+      "kind": "per_call",
+      "required": true,
+      "sensitive": true,
+      "description": "Oura Personal Access Token (Bearer). Get one at https://cloud.ouraring.com/personal-access-tokens."
+    }
+  ],
+  "novel_features": [
+    {
+      "name": "Window compare",
+      "command": "compare",
+      "description": "Compare any daily metric over a recent window against a longer baseline, with delta, percent change, z-score, and an --anomalies flag to surface >2σ days."
+    },
+    {
+      "name": "Correlation matrix",
+      "command": "correlate",
+      "description": "Pearson or Spearman correlation across joined daily metrics, returned as a matrix or top-K strongest pairs with r, n, and p."
+    },
+    {
+      "name": "Tag-conditioned cohort",
+      "command": "where-tag",
+      "description": "Split days into cohorts by an enhanced_tag (e.g. \"alcohol\", \"travel\") and report per-cohort metric stats plus Welch's t-test."
+    },
+    {
+      "name": "Doctor/coach report",
+      "command": "report",
+      "description": "Custom-window export of daily summaries plus workouts, sessions, and tags, rendered to CSV or markdown ready to share with a clinician or coach."
+    },
+    {
+      "name": "Threshold alert",
+      "command": "alert",
+      "description": "Parse expressions like 'readiness<70 for 3d' or 'temp_deviation>0.5' against the local store; exit non-zero plus emit a JSON event when a breach is detected."
+    },
+    {
+      "name": "Best/worst nights",
+      "command": "top",
+      "description": "Top or bottom N nights ranked by sleep score with contributor breakdown (latency, efficiency, REM, deep, HRV)."
+    },
+    {
+      "name": "Sub-daily HRV deep-dive",
+      "command": "hrv-night",
+      "description": "Pull interbeat-interval samples for one night and compute rolling RMSSD per 1m/5m/1h window. Outputs JSON or CSV."
+    },
+    {
+      "name": "Agent briefing",
+      "command": "brief",
+      "description": "One-screen JSON or text summary of the last N days vs the rolling 90-day baseline across readiness, sleep, activity, and recent tags."
+    },
+    {
+      "name": "Tag affinity",
+      "command": "tag-affinity",
+      "description": "Rank every tag in the local enhanced_tag history by its effect size on a chosen metric (mean delta vs untagged baseline)."
+    },
+    {
+      "name": "Rolling stats",
+      "command": "roll",
+      "description": "Per-day rolling mean, median, and standard deviation over a chosen window for any daily metric."
+    },
+    {
+      "name": "Calendar/CSV join",
+      "command": "joincal",
+      "description": "Join an external day-keyed CSV (travel days, meds, external workouts) to local Oura tables, returning joined rows plus per-cohort stats."
+    },
+    {
+      "name": "Explain night",
+      "command": "explain",
+      "description": "Single-screen narrative for one date: joins daily_sleep, sleep, daily_readiness, enhanced_tag, workout, and body-temp delta."
+    }
+  ],
+  "printer": "jschulman",
+  "printer_name": "Jay Schulman"
+}

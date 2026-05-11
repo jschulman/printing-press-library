@@ -1,0 +1,30 @@
+{
+  "status": "fail",
+  "level": "full",
+  "matrix_size": 176,
+  "tests_passed": 172,
+  "tests_failed": 4,
+  "ran_at": "2026-05-10T23:26:53.719622973Z",
+  "failures": [
+    {
+      "command": "interbeat-interval",
+      "kind": "happy_path",
+      "exit_code": 4
+    },
+    {
+      "command": "interbeat-interval",
+      "kind": "json_fidelity",
+      "exit_code": 4
+    },
+    {
+      "command": "webhook list",
+      "kind": "happy_path",
+      "exit_code": 4
+    },
+    {
+      "command": "webhook list",
+      "kind": "json_fidelity",
+      "exit_code": 4
+    }
+  ]
+}

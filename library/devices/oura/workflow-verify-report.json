@@ -1,0 +1,8 @@
+{
+  "dir": "/home/jay/printing-press/.runstate/jay-7adde135/runs/20260510-154430/working/oura-pp-cli",
+  "workflows": null,
+  "verdict": "workflow-pass",
+  "issues": [
+    "no workflow manifest found, skipping"
+  ]
+}
